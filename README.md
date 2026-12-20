@@ -2,6 +2,8 @@
 
 Interaktywna koncepcja schroniska pod szczytem Świnicy (2302 m) w Tatrach, ustawiona na prawdziwym terenie z pomiarów lotniczych.
 
+**[Otwórz model 3D w przeglądarce](https://84ttmmm.github.io/swinica-retreat/)**
+
 ![Schronisko i dwa domy na grani](podglad/calosc.jpg)
 
 ## Co jest w środku
