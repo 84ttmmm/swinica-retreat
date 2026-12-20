@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Schronisko na Świnicy</title>
+<meta name="claude:search" content="Interaktywny model 3D koncepcji schroniska na Świnicy w Tatrach, ustawiony na prawdziwym terenie ze zdjęciami lotniczymi. Można latać kamerą, obejrzeć film z drona, zmienić porę dnia i sezon oraz otworzyć plan z rzutami i przekrojem. Wizualizacja architektoniczna, makieta, kolej linowa, lądowisko, hala ze ścianką wspinaczkową, spa.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..700&display=swap">
+<style>
+:root{color-scheme:light;--ink:#14171a;--bg:#f4f4f1;--red:#c4161c;--line:#14171a26}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;background:#9db5cc}
+body{font:16px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;color:var(--ink)}
+#scena{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}#scena:active{cursor:grabbing}
+button{font:inherit;color:inherit;border:0;background:none;min-height:44px;padding:0 14px;cursor:pointer;white-space:nowrap}
+button:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
+header,nav,.pora{position:fixed;z-index:2;transition:opacity .4s}
+header{left:20px;top:18px;right:20px;display:flex;align-items:flex-start;justify-content:space-between;gap:16px;pointer-events:none}
+header>*{pointer-events:auto}
+h1{margin:0;font-size:clamp(24px,3.4vw,40px);line-height:1.05;font-weight:650;font-stretch:88%;color:#fff;text-shadow:0 1px 18px #0b1a2c99;pointer-events:none}
+h1 small{display:block;font-size:15px;line-height:1.4;font-weight:450;font-stretch:100%;margin-top:6px}
+.gl{display:flex;gap:8px;flex:none}
+.gl button{background:var(--bg);font-weight:600;padding:0 18px}.gl #film{background:var(--red);color:#fff}
+nav,.pora div{background:var(--bg);display:flex}
+nav{left:20px;bottom:20px;max-width:calc(100% - 40px);overflow-x:auto;scrollbar-width:none}
+nav button,.pora button{flex:none;font-size:15px;border-right:1px solid var(--line)}nav button:last-child,.pora button:last-child{border:0}
+[aria-pressed=true]{box-shadow:inset 0 -4px var(--red);font-weight:600}
+.pora{right:20px;bottom:20px;display:flex;gap:8px}
+#tor{position:fixed;left:0;right:0;bottom:0;height:4px;opacity:0}#pasek{height:100%;background:var(--red);width:0}
+.film #tor{opacity:1}.film h1,.film nav,.film .pora,.film #otworz{opacity:0;pointer-events:none}.film #film{opacity:.55}
+.czysto header,.czysto nav,.czysto .pora,.czysto #tor{display:none}
+body:not(.gotowe) header,body:not(.gotowe) nav,body:not(.gotowe) .pora{visibility:hidden}
+#ladowanie{position:fixed;inset:0;z-index:5;background:#24384d;color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(20px,5vw,64px)}
+#ladowanie strong{font-size:clamp(34px,7vw,72px);line-height:1;font-stretch:85%;font-weight:650;margin-bottom:14px}#ladowanie p{margin:0 0 18px;max-width:60ch}#ladowanie i{display:block;height:6px;background:#ffffff30}#ladpas{display:block;height:100%;width:0;background:var(--red)}
+dialog{width:min(1280px,100%);height:100%;max-width:none;max-height:none;margin:0 auto;border:0;padding:0;background:#fff;color:var(--ink);overflow-y:auto}
+dialog::backdrop{background:#10202fcc}
+.gora{position:sticky;top:0;z-index:1;background:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px clamp(16px,3vw,40px);border-bottom:1px solid var(--ink)}
+.gora h2{margin:0;font-size:22px;line-height:1.1}.gora button{background:var(--ink);color:#fff}
+dialog section{padding:clamp(20px,3vw,40px) clamp(16px,3vw,40px)}dialog h3{font-size:24px;line-height:1.15;margin:0 0 6px;font-weight:600}dialog p{max-width:68ch;margin:0 0 16px}
+dialog svg{display:block;width:100%;height:auto;font-family:inherit}
+.prz{overflow-x:auto}.prz svg{min-width:620px}#rzu{display:grid;gap:28px}figure{margin:0}#wngal{display:grid;gap:32px}#wngal img{display:block;width:100%;height:auto;background:#d9d9d4}#wngal figcaption{margin:8px 0 0}figcaption{font-weight:600;margin-bottom:4px}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0 32px;margin:0}dl div{border-top:1px solid var(--ink);padding:10px 0 18px}dt{font-size:14px}dd{margin:0;font-size:20px;font-weight:600;line-height:1.25}
+.uw{background:var(--bg)}.uw p:last-child{margin:0;font-size:14px}
+svg line,svg path,svg polyline{fill:none;stroke:var(--ink)}svg text{fill:var(--ink);font-size:3.3px}svg .m{fill:#4b5157;font-size:2.9px}
+.w2{stroke:#b9a68d!important;stroke-width:.14}.w10{stroke:#8a6f4e!important;stroke-width:.34}.ht{font-size:2.6px!important;fill:#7a5f3e!important;paint-order:stroke;stroke:#fff;stroke-width:.9}
+.bud{fill:#e3e3de;stroke:var(--ink);stroke-width:.55}.tar{fill:#fff;stroke:var(--ink);stroke-width:.3}.kal line{stroke-width:.28}
+.galo{stroke-width:3.8!important}.galw{stroke:#fff!important;stroke-width:3!important}.lad{fill:#3a3d3f;stroke:var(--ink);stroke-width:.4}.siec{fill:none;stroke:var(--ink);stroke-width:.2;stroke-dasharray:1 .8}.tl{fill:none;stroke:#f2c200;stroke-width:.8}.H{stroke:#fff!important;stroke-width:1.5!important}
+.lin line{stroke:var(--red);stroke-width:.5}.szc{fill:var(--red)!important;stroke:none!important}.op line{stroke-width:.18}.op text{font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:1.1;stroke-linejoin:round}.op .m{font-weight:400}
+.wym line,.wym path{stroke:var(--red);stroke-width:.18}.wym text{fill:var(--red);font-size:2.9px;paint-order:stroke;stroke:#fff;stroke-width:.9}.przek line{stroke-width:.7;stroke-dasharray:3 1 .6 1}.przek text{font-weight:700;font-size:5px}
+.szl{stroke:var(--red)!important;stroke-width:.7;stroke-dasharray:2.4 1.2}.scho{stroke:#fff!important;stroke-width:2.1!important;stroke-dasharray:.45 .3}.bas,#rzu .basz{fill:#9ed3de!important;stroke:var(--ink);stroke-width:.2}.sci{stroke:var(--red)!important;stroke-width:.6}#rzu .stf{stroke-dasharray:.5 .5;stroke-width:.1}.pn circle{fill:#fff;stroke:var(--ink);stroke-width:.25}.pn path{fill:var(--ink)}.sk path{stroke-width:.5}
+#rzu rect{fill:#fff;stroke:var(--ink);stroke-width:.16}#rzu .ot{fill:#efefeb;stroke-dasharray:.6 .4}#rzu .mur2{fill:none;stroke:var(--ink);stroke-width:.5}#rzu .tlo{paint-order:stroke;stroke:#fff;stroke-width:.9;stroke-linejoin:round}#rzu .noc text{font-size:.52px}#rzu .noc .m{font-size:.46px}#rzu .noc rect{stroke-width:.08}#rzu .noc .mur2{stroke-width:.3}#rzu .noc .wym text{font-size:.8px}.pods{fill:#e3e3de;fill-opacity:.75;stroke:var(--ink);stroke-width:.35;stroke-dasharray:1.2 .8}.szk,#rzu .szk{stroke:#3f7f9c!important;stroke-width:.9;fill:none}#rzu .szk{stroke-width:.4}#rzu polygon.pk{fill:#fff;stroke:none}#rzu .sc path{stroke-width:.2}.tun line{stroke:var(--ink);stroke-width:1.6;stroke-dasharray:1.2 .8}#rzu .drz{stroke:#fff;stroke-width:.8}#rzu polygon.ot{stroke:var(--ink);stroke-width:.3;stroke-dasharray:none}#rzu .mur{stroke:var(--ink);fill:none;stroke-width:.7}#rzu text{font-size:1.15px}#rzu .m{font-size:.95px}#rzu .wym path{stroke-width:.1}#rzu .wym text{font-size:1.3px;stroke:none}
+#prz text{font-size:1.7px;font-weight:600}#prz .m{font-size:1.45px;font-weight:400}.ziem{fill:#cfc6b8}.wn{fill:#fff}.gr{stroke-width:.2!important;stroke-dasharray:.8 .5}.st path{stroke-width:.35}.da{stroke-width:.9!important}.mu{stroke-width:.8}.sz{stroke:#3f7f9c!important;stroke-width:.5}.poz line,.poz path{stroke-width:.14}.wia path{stroke:var(--red);stroke-width:.3}
+@media(min-width:621px) and (max-width:1700px){nav button{padding:0 9px;font-size:14px}}
+@media(max-width:1960px){.pora{bottom:76px;left:20px;right:auto}}
+@media(max-width:620px){header{flex-direction:column;left:16px;right:16px;top:14px}nav,.pora{left:16px}nav{max-width:calc(100% - 32px);bottom:16px}.pora{bottom:68px;gap:6px}.pora button{padding:0 10px;font-size:14px}#rzu{overflow-x:auto}#rzu svg{min-width:560px}#syt{overflow-x:auto}#syt svg{min-width:680px}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<canvas id="scena" aria-label="Widok 3D schroniska na Świnicy. Przeciągnij, aby obrócić."></canvas>
+<div id="ladowanie"><strong>Schronisko na Świnicy</strong><p>Wczytuję prawdziwą rzeźbę Tatr i zdjęcia lotnicze: <span id="ile">0%</span></p><i><b id="ladpas"></b></i></div>
+<header><h1>Schronisko na Świnicy<small>Koncepcja architektoniczna, 2256–2301 m n.p.m.</small></h1>
+<div class="gl"><button id="otworzwn">Wnętrza</button><button id="otworz">Plan</button><button id="film">Film z drona</button></div></header>
+<nav aria-label="Widoki"><button data-widok="budynek" aria-pressed="true">Schronisko</button><button data-widok="apartamenty">Dwa domy</button><button data-widok="drugi">Drugi dom</button><button data-widok="apartament">Z apartamentu</button><button data-widok="penthouse">Penthouse</button><button data-widok="restauracja">Restauracja</button><button data-widok="hala">Hala</button><button data-widok="bar">Bar</button><button data-widok="pokoj">Pokój</button><button data-widok="spa">Spa</button><button data-widok="tarasy">Tarasy</button><button data-widok="wiatrolap">Wejście</button><button data-widok="schody">Schody</button><button data-widok="przejscie">Przejście</button><button data-widok="ladowisko">Lądowisko</button><button data-widok="stacja">Stacja górna</button><button data-widok="dolna">Stacja dolna</button><button data-widok="calosc">Cała góra</button><button data-widok="gora">Z góry</button></nav>
+<div class="pora"><div role="group" aria-label="Pora dnia"><button data-pora="dzien">Dzień</button><button data-pora="zlota">Zachód</button><button data-pora="noc">Noc</button></div><div role="group" aria-label="Sezon"><button data-sezon="lato">Lato</button><button data-sezon="zima">Zima</button></div></div>
+<div id="tor"><div id="pasek"></div></div>
+<dialog id="plan" aria-label="Plan schroniska"><div class="gora"><h2>Plan schroniska na Świnicy</h2><button id="zamknij">Zamknij</button></div>
+<section><h3>Sytuacja na szczycie</h3><p>Warstwice co 2 m pochodzą z pomiaru lotniczego. Najwyższy wierzchołek zostaje wolny, budynek chowa się pod granią.</p><div id="syt"></div></section>
+<section><h3>Przekrój A–A</h3><p>Cokół jest wcięty w stok, a stroma połać przedłuża linię zbocza. W modelu 3D skała pod oknami spa i pod tarasem przy saunach jest dosypana do poziomu 2263 m, przerywana linia pokazuje stan obecny.</p><div id="prz" class="prz"></div></section>
+<section><h3>Rzuty</h3><div id="rzu"></div></section>
+<section><h3>Liczby</h3><dl id="dane"></dl></section>
+<section class="uw"><h3>To wizualizacja, nie projekt budowlany</h3><p>Świnica leży na granicy państwa, w Tatrzańskim Parku Narodowym i po stronie słowackiej w TANAP. Prawdziwa inwestycja wymagałaby zgód obu krajów, badań skały, obliczeń wiatru i lawin oraz certyfikacji kolei i lądowiska.</p><p>Dane: numeryczny model terenu i ortofotomapa GUGiK; ortofotomapa © GKÚ Bratislava, NLC (CC BY 4.0); budynki i koleje © autorzy OpenStreetMap (ODbL); Sentinel-2 cloudless 2016 © EOX, zawiera zmodyfikowane dane Copernicus Sentinel (CC BY 4.0); wysokości dalekiego tła: Terrain Tiles (Mapzen/AWS).</p></section></dialog>
+<dialog id="wn" aria-label="Wizualizacje wnętrz"><div class="gora"><h2>Wnętrza schroniska</h2><button id="zamknijwn">Zamknij</button></div><section><p>Kamień, płazy i motyw słońca od Witkiewicza, do tego lampy i rurowe balustrady z Zakopanego lat 30.</p><div id="wngal"></div></section></dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
